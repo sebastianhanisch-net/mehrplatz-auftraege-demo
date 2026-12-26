@@ -98,6 +98,18 @@ def test_b4_kippen_aus_dem_leeren_system(d):
              f"{a30['gekippt_bis']['50000']} und {a30['gekippt_bis']['400000']} von 20", f"{ff['gekippt_bis']['50000']} und {ff['gekippt_bis']['400000']} von 20")
 
 
+def test_b3_b7_vergleichswerte_in_der_readme(d):
+    lasten = _rueck(d, "k8_halb", "ff", "exakt")
+    assert all(_zaehl(lasten, x) == (10, 0, 0) for x in (55, 65, 70, 80, 90))
+    enthaelt("B3", f"Auslastung {pc(_kap(d, 'k8_halb', 'exponentiell', 'ff', 'exakt'))} %", "bei allen fünf Lasten in 10 von 10")
+    ab = {}
+    for angabe in ("ohne50", "ohne80"):
+        lasten = _rueck(d, "k8_halb", "res:20", angabe)
+        ab[angabe] = next(x for x in (55, 65, 70, 80, 90) if _zaehl(lasten, x)[1] == 10)
+        assert all(_zaehl(lasten, x)[1] == 10 for x in (55, 65, 70, 80, 90) if x >= ab[angabe])
+    enthaelt("B7", f"bei 50 % ohne Angabe wächst der Rückstand ab {ab['ohne50']} % Last", f"bei 80 % ohne Angabe ab {ab['ohne80']} %")
+
+
 def test_b5_reservierung_mit_zu_hohen_angaben(d):
     for lage in ("k8_halb", "k16_20", "k8_1248"):
         for angabe in ("exakt", "faktor10", "faktor100", "stufen"):

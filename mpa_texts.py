@@ -7,7 +7,7 @@ EINLEITUNG = """
 
 Ein erfundener Online-Dienst rechnet neben vielen kleinen Aufträgen, die je **einen** Server brauchen, **große Aufträge, die mehrere Server zugleich** brauchen
 (etwa ein nächtliches Neuberechnen auf allen Servern). Die Demo vergleicht **der Reihe nach starten, Lücken füllen, eine harte Sperre, eine Reservierung** und eine
-Räumregel (Quickswap) in einer Modellrechnung mit erzeugten Aufträgen: **Anwendungsbeispiel, keine Beratung**, alle Daten erfunden.
+Räumregel (in Anlehnung an Quickswap) in einer Modellrechnung mit erzeugten Aufträgen: **Anwendungsbeispiel, keine Beratung**, alle Daten erfunden.
 
 Weiter unten stehen die **Kernfragen** und die Expander **🔧 Wie wir das erreichen – vollständiger Methodenvergleich**, **📐 Mathematische Formulierung** und **🚧 Was das Modell nicht enthält**.
 """
@@ -35,7 +35,7 @@ METHODEN_TABELLE = """
 | Füllen mit harter Sperre nach T | Wie Lücken füllen; wartet der Älteste länger als T und passt nicht, startet nichts, bis er läuft. | nichts über die Laufzeit |
 | Füllen mit Reservierung nach T | Wie Lücken füllen; danach bekommt der Älteste den frühesten Start laut Angaben, andere starten nur, wenn sie ihn nach den Angaben nicht verzögern. | die angegebene Höchstlaufzeit jedes Auftrags |
 | EASY-Backfilling | Reservierung sofort für den Ältesten (Reservierung mit T = 0). | die angegebene Höchstlaufzeit jedes Auftrags |
-| Räumen nach Schwelle (Quickswap) | Nur für „1 oder alle k Server“: sind höchstens ℓ kleine Aufträge im System und wartet ein großer, wird geräumt (nichts Neues startet), dann laufen alle wartenden großen nacheinander. Hier wird nur geräumt, wenn ein großer wartet. | nichts über die Laufzeit |
+| Räumen nach Schwelle (in Anlehnung an Quickswap von Chen u. a.) | Nur für „1 oder alle k Server“: sind höchstens ℓ kleine Aufträge im System und wartet ein großer, wird geräumt (nichts Neues startet), dann laufen alle wartenden großen nacheinander. Hier wird nur geräumt, wenn ein großer wartet. | nichts über die Laufzeit |
 | Größte zuerst (MSF) | Der größte Bedarf startet zuerst, soweit er passt (nur im Methodenvergleich). | nichts über die Laufzeit |
 """
 
