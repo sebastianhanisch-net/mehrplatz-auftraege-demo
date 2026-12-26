@@ -31,6 +31,17 @@ st.html(kopf_css(dunkles_design()))
 with st.container(key="kopf"):
     st.title("🧱 " + T.TITEL)
 st.markdown(T.EINLEITUNG)
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/grosse-neben-kleinen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Auf gemeinsamen Servern laufen viele kleine Aufträge neben großen, die mehrere Server gleichzeitig brauchen. Passt der große Auftrag an der Spitze der Warteschlange nicht, kann man streng der Reihe nach warten, die freien Server mit kleinen Aufträgen füllen, nach langem Warten alles anhalten, dem großen einen Starttermin reservieren oder die kleinen auslaufen lassen. Streng der Reihe nach verschenkt Server. Lücken zu füllen kann den großen Auftrag lange warten lassen. Eine Reservierung braucht Angaben, wie lange jeder Auftrag höchstens läuft, und leistet in den Messungen meist mehr, wenn diese Angaben kurze von langen Aufträgen unterscheiden. Die Demo rechnet mit erfundenen Aufträgen, wie lange wer wartet und ob sich ein Stau wieder abbaut.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/grosse-neben-kleinen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
 load_permalink_settings()
@@ -137,6 +148,28 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
 # --- Mathematische Formulierung ------------------------------------------------------------------------------------------------------------
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/grosse-neben-kleinen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $k$ gleiche Server und Aufträge, die $n$ davon gleichzeitig brauchen und mit der Last $\rho$ ankommen. Gesucht ist die höchste Last, die der Reihe-nach-Betrieb verkraftet, und was eine Regel, die Lücken füllt, sperrt oder reserviert, daran ändert.
+
+| Symbol | Bedeutung |
+|---|---|
+| $k$ | Zahl der gleichen Server |
+| $n$ | Bedarf eines Auftrags in Servern |
+| $a$ | Anteil der Server-Zeit, den große Aufträge ($n = k$) verlangen |
+| $q$, $p = 1 - q$ | Anteil großer und kleiner Aufträge an der Zahl der Aufträge |
+| $\lambda$ | Ankunftsrate in Aufträgen je Zeiteinheit |
+| $\rho$ | Last: Anteil der Server-Zeit, den die ankommende Arbeit verlangt |
+| $H_l$ | harmonische Zahl $1 + 1/2 + \dots + 1/l$ |
+| $\hat d$ | angegebene Höchstlaufzeit eines Auftrags |
+| $T$ | Wartezeit, ab der die harte Sperre oder die Reservierung greift |
+| $\ell$ | Schwelle der Räumregel Quickswap |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/grosse-neben-kleinen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.LESEHILFE)
     for text, formel in T.FORMELN:
         st.markdown(text)
