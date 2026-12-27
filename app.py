@@ -164,7 +164,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $H_l$ | harmonische Zahl $1 + 1/2 + \dots + 1/l$ |
 | $\hat d$ | angegebene Höchstlaufzeit eines Auftrags |
 | $T$ | Wartezeit, ab der die harte Sperre oder die Reservierung greift |
-| $\ell$ | Schwelle der Räumregel Quickswap |
+| $\ell$ | Schwelle der Räumregel nach dem Vorbild Quickswap |
 
 [Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/grosse-neben-kleinen-erklaert.html#fachleute)
         """
